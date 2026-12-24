@@ -644,8 +644,8 @@ valid_reset_day() {
 
 normalize_show_reset_day() {
     case ${1,,} in
-        on|1|y|yes) printf '%s\n' on ;;
-        off|0|n|no) printf '%s\n' off ;;
+        on|1|true|y|yes) printf '%s\n' on ;;
+        off|0|false|n|no) printf '%s\n' off ;;
         *) return 1 ;;
     esac
 }
