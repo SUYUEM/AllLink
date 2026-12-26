@@ -440,14 +440,14 @@ dispatch_standalone_quick_target() {
             else
                 for arg in "$@"; do
                     if (( expect_action )); then
-                        case $arg in fresh|deploy|custom|adopt|links|settings|health|traffic|start|stop|uninstall) explicit=1 ;; esac
+                        case $arg in fresh|deploy|custom|adopt|links|merge-mihomo|settings|health|traffic|start|stop|uninstall) explicit=1 ;; esac
                         expect_action=0
                     fi
                     case $arg in
                         --yes) explicit=1 ;;
                         --tsubasa-action=*)
                             has_action=1
-                            case ${arg#*=} in fresh|deploy|custom|adopt|links|settings|health|traffic|start|stop|uninstall) explicit=1 ;; esac
+                            case ${arg#*=} in fresh|deploy|custom|adopt|links|merge-mihomo|settings|health|traffic|start|stop|uninstall) explicit=1 ;; esac
                             ;;
                         --tsubasa-action) has_action=1; expect_action=1 ;;
                     esac
@@ -596,12 +596,12 @@ run_tsubasa_entry() {
     if ! interactive_terminal; then
         for arg in "$@"; do
             if (( expect_action )); then
-                case $arg in fresh|deploy|custom|adopt|links|settings|health|traffic|start|stop|uninstall) explicit=1 ;; esac
+                case $arg in fresh|deploy|custom|adopt|links|merge-mihomo|settings|health|traffic|start|stop|uninstall) explicit=1 ;; esac
                 expect_action=0
             fi
             case $arg in
                 --yes|--tsubasa-action=fresh|--tsubasa-action=deploy|--tsubasa-action=custom|--tsubasa-action=adopt|\
-                --tsubasa-action=links|--tsubasa-action=settings|--tsubasa-action=health|\
+                --tsubasa-action=links|--tsubasa-action=merge-mihomo|--tsubasa-action=settings|--tsubasa-action=health|\
                 --tsubasa-action=traffic|--tsubasa-action=start|--tsubasa-action=stop|--tsubasa-action=uninstall)
                     explicit=1 ;;
                 --tsubasa-action) expect_action=1 ;;
